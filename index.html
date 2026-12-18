@@ -33,15 +33,15 @@
 	        user-select: none;
 	  -webkit-user-drag: none;
 	}
-/* Prevents IE11 from highlighting tiles in blue */
+
 .leaflet-tile::selection {
 	background: transparent;
 }
-/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
+
 .leaflet-safari .leaflet-tile {
 	image-rendering: -webkit-optimize-contrast;
 	}
-/* hack that prevents hw layers "stretching" when loading new tiles */
+
 .leaflet-safari .leaflet-tile-container {
 	width: 1600px;
 	height: 1600px;
@@ -51,8 +51,8 @@
 .leaflet-marker-shadow {
 	display: block;
 	}
-/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
-/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
+
+
 .leaflet-container .leaflet-overlay-pane svg {
 	max-width: none !important;
 	max-height: none !important;
@@ -69,7 +69,7 @@
 	}
 
 .leaflet-container img.leaflet-tile {
-	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
+	
 	mix-blend-mode: plus-lighter;
 }
 
@@ -79,7 +79,7 @@
 	}
 .leaflet-container.leaflet-touch-drag {
 	-ms-touch-action: pinch-zoom;
-	/* Fallback for FF which doesn't support pinch-zoom */
+	
 	touch-action: none;
 	touch-action: pinch-zoom;
 }
@@ -107,7 +107,7 @@
 	     box-sizing: border-box;
 	z-index: 800;
 	}
-/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
+
 .leaflet-overlay-pane svg {
 	-moz-user-select: none;
 	}
@@ -135,12 +135,11 @@
 	}
 
 
-/* control positioning */
 
 .leaflet-control {
 	position: relative;
 	z-index: 800;
-	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: visiblePainted;
 	pointer-events: auto;
 	}
 .leaflet-top,
@@ -182,7 +181,6 @@
 	}
 
 
-/* zoom and fade animations */
 
 .leaflet-fade-anim .leaflet-popup {
 	opacity: 0;
@@ -219,7 +217,6 @@ svg.leaflet-zoom-animated {
 	}
 
 
-/* cursors */
 
 .leaflet-interactive {
 	cursor: pointer;
@@ -246,7 +243,7 @@ svg.leaflet-zoom-animated {
 	cursor:         grabbing;
 	}
 
-/* marker & overlays interactivity */
+
 .leaflet-marker-icon,
 .leaflet-marker-shadow,
 .leaflet-image-layer,
@@ -259,11 +256,10 @@ svg.leaflet-zoom-animated {
 .leaflet-image-layer.leaflet-interactive,
 .leaflet-pane > svg path.leaflet-interactive,
 svg.leaflet-image-layer.leaflet-interactive path {
-	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: visiblePainted;
 	pointer-events: auto;
 	}
 
-/* visual tweaks */
 
 .leaflet-container {
 	background: #ddd;
@@ -278,7 +274,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	}
 
 
-/* general typography */
+
 .leaflet-container {
 	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
 	font-size: 12px;
@@ -287,7 +283,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	}
 
 
-/* general toolbar styles */
 
 .leaflet-bar {
 	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
@@ -343,7 +338,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	border-bottom-right-radius: 2px;
 	}
 
-/* zoom control */
 
 .leaflet-control-zoom-in,
 .leaflet-control-zoom-out {
@@ -356,7 +350,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	}
 
 
-/* layers control */
 
 .leaflet-control-layers {
 	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
@@ -410,13 +403,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	margin: 5px -10px 5px -6px;
 	}
 
-/* Default icon URLs */
-.leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+
+.leaflet-default-icon-path { 
 	background-image: url(images/marker-icon.png);
 	}
 
 
-/* attribution and scale controls */
 
 .leaflet-container .leaflet-control-attribution {
 	background: #fff;
@@ -480,7 +472,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	}
 
 
-/* popup */
 
 .leaflet-popup {
 	position: absolute;
@@ -572,16 +563,13 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	}
 
 
-/* div icon */
-
 .leaflet-div-icon {
 	background: #fff;
 	border: 1px solid #666;
 	}
 
 
-/* Tooltip */
-/* Base styles for the element that has a tooltip */
+
 .leaflet-tooltip {
 	position: absolute;
 	padding: 6px;
@@ -612,7 +600,6 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	content: "";
 	}
 
-/* Directions */
 
 .leaflet-tooltip-bottom {
 	margin-top: 6px;
@@ -658,10 +645,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	border-right-color: #fff;
 	}
 
-/* Printing */
 
 @media print {
-	/* Prevent printers from removing background-images of controls. */
+	
 	.leaflet-control {
 		-webkit-print-color-adjust: exact;
 		print-color-adjust: exact;
@@ -688,7 +674,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     flex-direction: column;
   }
 
-  /* top bar */
+ 
   header {
     background: var(--ink);
     color: #fff;
@@ -725,7 +711,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
   #results small { display: block; color: var(--muted); }
   #results .none { padding: 12px; color: var(--muted); }
 
-  /* map */
+ 
   #map { flex: 1; min-height: 0; background: #e6ebef; }
   .pin {
     width: 38px; height: 38px; border-radius: 50% 50% 50% 0;
@@ -751,7 +737,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     border-radius: 8px; font-size: .9rem; display: none; max-width: 90%; text-align: center;
   }
 
-  /* bottom panel */
+ 
   #panel {
     background: #fff; border-top: 1px solid var(--line);
     max-height: 40vh; display: none; flex-direction: column;
@@ -941,15 +927,14 @@ const BUILDINGS = [
     name: "CodeCup",
     lat: 11.654062,
     lng: 104.911832,
-    note: "CoffeeShop",   // <-- REPLACE with a short description (opening hours, what it is...)
+    note: "CoffeeShop",   
     floors: {},
   },
 ];
 
-/* ======================= END OF EDITABLE BLOCK ======================= */
 
 
-/* ---------- helpers ---------- */
+
 const $ = (id) => document.getElementById(id);
 function el(tag, cls, text) {
   const n = document.createElement(tag);
@@ -966,11 +951,11 @@ function floorLabel(k) { return /^\d+$/.test(k) ? "Floor " + k : k; }
 document.title = MAP_TITLE;
 $("title").textContent = MAP_TITLE;
 
-/* ---------- map locked to campus ---------- */
-const CAMPUS_POLYGON = [CORNER_BOTTOM_LEFT, CORNER_BOTTOM_RIGHT, CORNER_TOP_RIGHT, CORNER_TOP_LEFT];
-const bounds = L.latLngBounds(CAMPUS_POLYGON);   // box around the four corners, used for zoom and panning limits
 
-/* true if a point is inside the four-corner campus shape */
+const CAMPUS_POLYGON = [CORNER_BOTTOM_LEFT, CORNER_BOTTOM_RIGHT, CORNER_TOP_RIGHT, CORNER_TOP_LEFT];
+const bounds = L.latLngBounds(CAMPUS_POLYGON); 
+
+
 function insideCampus(latlng) {
   let inside = false;
   for (let i = 0, j = CAMPUS_POLYGON.length - 1; i < CAMPUS_POLYGON.length; j = i++) {
@@ -992,18 +977,18 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
 }).addTo(map);
 map.fitBounds(bounds);
-const ZOOM_OUT_EXTRA = 1;        // how many zoom steps past the campus view people can zoom out (0 = none)
+const ZOOM_OUT_EXTRA = 1;        
 map.setMinZoom(map.getZoom() - ZOOM_OUT_EXTRA);
 
-/* Dark mask over everything outside the campus, so zooming out still only shows the school */
+
 L.polygon([
-  [[85, -180], [85, 180], [-85, 180], [-85, -180]],   // the whole world
-  CAMPUS_POLYGON                                       // hole = campus
+  [[85, -180], [85, 180], [-85, 180], [-85, -180]],   
+  CAMPUS_POLYGON                                      
 ], { stroke: false, fillColor: "#14283c", fillOpacity: 0.92, interactive: false }).addTo(map);
 
 L.polygon(CAMPUS_POLYGON, { color: "#f0a81c", weight: 2, fill: false, dashArray: "6 6", interactive: false }).addTo(map);
 
-/* ---------- state ---------- */
+
 let sel = { b: null, f: null, hl: null };
 const markers = [];
 
@@ -1021,7 +1006,7 @@ BUILDINGS.forEach((b, i) => {
   markers.push(m);
 });
 
-/* ---------- panel ---------- */
+
 function select(bi, floor, hl, fly = true) {
   const b = BUILDINGS[bi];
   const keys = floorKeys(b);
@@ -1061,7 +1046,7 @@ function render() {
   }
 
   const b = BUILDINGS[sel.b];
-  if (!floorKeys(b).length) {          // a place without classes, e.g. CodeCup
+  if (!floorKeys(b).length) {        
     floors.style.display = "none";
     classes.appendChild(el("h2", "", b.name));
     if (b.note) classes.appendChild(el("p", "hint", b.note));
@@ -1090,7 +1075,7 @@ function render() {
   if (hl) hl.scrollIntoView({ block: "nearest" });
 }
 
-/* ---------- search ---------- */
+
 const searchBox = $("search"), results = $("results");
 searchBox.addEventListener("input", () => {
   const q = searchBox.value.trim().toLowerCase();
@@ -1119,7 +1104,7 @@ document.addEventListener("click", (e) => {
   if (!results.contains(e.target) && e.target !== searchBox) results.style.display = "none";
 });
 
-/* ---------- live location ---------- */
+
 let meMarker = null, watching = false, firstFix = true;
 const locBtn = $("locBtn"), toastEl = $("toast");
 let toastTimer;
